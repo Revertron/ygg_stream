@@ -299,6 +299,18 @@ impl AsyncNode {
 
     // ── network introspection ─────────────────────────────────────────────
 
+    /// All configured peers, including those that are down (with the error of
+    /// their last failed dial), plus active inbound ones.
+    pub async fn get_peers(&self) -> Vec<yggdrasil::links::LinkPeerInfo> {
+        self.core.get_peers().await
+    }
+
+    /// Re-announce ourselves to all peers now, which also measures their
+    /// latency again.
+    pub fn force_router_refresh(&self) {
+        self.core.force_router_refresh();
+    }
+
     pub async fn get_peers_json(&self) -> String {
         let peers = self.core.get_peers().await;
         let arr: Vec<serde_json::Value> = peers
