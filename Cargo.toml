@@ -1,14 +1,14 @@
 [package]
 name = "ygg_stream"
-version = "0.2.8"
+version = "0.2.9"
 edition = "2024"
 authors = ["Revertron"]
 description = "Stream multiplexing library for Yggdrasil mesh network"
 license = "MPL-2.0"
 
 [dependencies]
-ironwood = { git = "https://github.com/Revertron/Yggdrasil-ng", rev = "c3a3aa65" }
-yggdrasil = { git = "https://github.com/Revertron/Yggdrasil-ng", rev = "c3a3aa65", default-features = false, features = ["ws", "quic"]  }
+ironwood = { git = "https://github.com/Revertron/Yggdrasil-ng", version = "0.2.3" }
+yggdrasil = { git = "https://github.com/Revertron/Yggdrasil-ng", version = "0.3.3", default-features = false, features = ["ws", "quic"]  }
 tokio = { version = "1", features = ["full"] }
 tokio-util = { version = "0.7", features = ["rt", "codec"] }
 bytes = "1"
@@ -18,7 +18,7 @@ serde_json = "1"
 hex = "0.4"
 rand = "0.8"
 ed25519-dalek = { version = "2", features = ["rand_core"] }
-uniffi = { version = "0.32.0", features = ["build", "cli"], optional = true }
+uniffi = { version = "0.33.0", features = ["build", "cli"], optional = true }
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
 [target.'cfg(target_os = "android")'.dependencies]
